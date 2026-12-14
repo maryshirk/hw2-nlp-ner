@@ -1,0 +1,106 @@
+{
+  "track": "nlp",
+  "model": "google/bert_uncased_L-4_H-256_A-4",
+  "revision": "387825ce42dbb39b87911cdf8e383ee3b25184f8",
+  "dataset": "leondz/wnut_17",
+  "classes": [
+    "corporation",
+    "creative-work",
+    "group",
+    "location",
+    "person",
+    "product"
+  ],
+  "n_train": 3394,
+  "n_val": 1009,
+  "n_test": 1287,
+  "params_total": 11108109,
+  "baseline": {
+    "majority": {
+      "f1_micro": 0.09641025641025643,
+      "f1_macro": 0.044479780407126045,
+      "precision": 0.3381294964028777,
+      "recall": 0.056220095693779906
+    },
+    "random_head": {
+      "f1_micro": 0.004902711812471272,
+      "f1_macro": 0.006115130381561435,
+      "precision": 0.002619086593550499,
+      "recall": 0.03827751196172249
+    }
+  },
+  "final": {
+    "f1_micro": 0.3325153374233129,
+    "f1_macro": 0.15953047885820995,
+    "precision": 0.49183303085299457,
+    "recall": 0.2511584800741427,
+    "token_f1": 0.30678466076696165,
+    "per_type": {
+      "corporation": {
+        "precision": 0.0625,
+        "recall": 0.030303030303030304,
+        "f1-score": 0.04081632653061225,
+        "support": 66
+      },
+      "creative-work": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 142
+      },
+      "group": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 165
+      },
+      "location": {
+        "precision": 0.30917874396135264,
+        "recall": 0.4266666666666667,
+        "f1-score": 0.35854341736694684,
+        "support": 150
+      },
+      "person": {
+        "precision": 0.6699346405228758,
+        "recall": 0.47785547785547783,
+        "f1-score": 0.5578231292517006,
+        "support": 429
+      },
+      "product": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 127
+      }
+    }
+  },
+  "ablation": {
+    "setting": "freeze",
+    "full": {
+      "f1_micro": 0.44693572496263073,
+      "f1_macro": 0.19553263887802172,
+      "precision": 0.5956175298804781,
+      "recall": 0.3576555023923445,
+      "train_time_sec": 13.308660041016992,
+      "trainable_params": 11108109
+    },
+    "freeze": {
+      "f1_micro": 0.0,
+      "f1_macro": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "train_time_sec": 7.0850424590171315,
+      "trainable_params": 3341
+    }
+  },
+  "errors": {
+    "correct": 299,
+    "boundary": 46,
+    "type": 83,
+    "missed": 408,
+    "spurious": 49
+  },
+  "device": "mps",
+  "train_time_sec": 13.308660041016992,
+  "fast_mode": false
+}
